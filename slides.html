@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap" rel="stylesheet">
+<title>DHGSVR26 第3回 Webポートフォリオ制作</title>
+<style>
+/* 配色と型は lecture-aicujp の白背景系（labplus-neo/261031、tokyo-sogyo/261006）に合わせている。主色を変えるときは --acc だけ替える */
+:root{--bg:#FFFFFF;--panel:#FAF7F5;--ink:#1A1A2E;--sub:#5A607A;--acc:#E5562B;--acc2:#0E7C77;--line:#E9DED8;--tint:#FDF1EC}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;word-break:auto-phrase;text-wrap:pretty;overflow:hidden}
+section{display:none;position:absolute;inset:0;padding:5vh 6vw 9vh;flex-direction:column;justify-content:flex-start}
+section.hero{justify-content:center}
+section.on{display:flex}
+h1{font-size:6.2vh;line-height:1.25;margin:0 0 2.5vh;font-weight:800;text-wrap:balance}
+h2{font-size:4.6vh;line-height:1.3;margin:0 0 3vh;font-weight:800;border-bottom:.55vh solid var(--acc);padding-bottom:1.1vh;text-wrap:balance}
+p,li,td,th{font-size:3.1vh;line-height:1.6}
+p{margin:0 0 1.6vh}
+ul,ol{margin:0;padding-left:4vh}
+li{margin-bottom:1vh}
+small,.sub{color:var(--sub);font-size:2.4vh}
+b,.acc{color:var(--acc)}
+.c2{color:var(--acc2)}
+a{color:var(--acc2);text-decoration:none}
+small a,.refs a,.qr span{text-decoration:none}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:.9vh 1.6vh;text-align:left;vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:2.4vh}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.now td{color:var(--acc);font-weight:700}
+.big{font-size:5.4vh;line-height:1.5;font-weight:800;text-wrap:balance}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:1.6vh;padding:2.4vh 3vh}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-weight:800;font-size:2.4vh;padding:.3vh 1.4vh;border-radius:1vh;margin-bottom:2vh}
+code{background:var(--tint);padding:.2vh 1vh;border-radius:.8vh;font-size:.95em;color:var(--acc2)}
+.yt{background-size:cover;background-position:center;justify-content:flex-end;padding:0 6vw 9vh}
+.yt .cap{max-width:64vw}
+.yt h1{color:#fff;font-size:6.4vh;margin:0 0 1.2vh;text-shadow:0 .3vh 1.6vh #000}
+.yt .cap p{font-size:3vh;margin:0;color:#fff;text-shadow:0 .2vh 1vh #000}
+.yt .tag{background:#ff3b30;color:#fff;margin-bottom:1.4vh}
+.yt .play{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:17vh;height:17vh;border-radius:50%;background:rgba(255,59,48,.92);color:#fff;font-size:8vh;line-height:17vh;text-align:center;text-decoration:none;padding-left:1.2vh;box-shadow:0 1vh 4vh rgba(0,0,0,.6)}
+.yt .qr{position:absolute;right:3vw;bottom:8vh;width:25vh;background:#fff;border-radius:1.4vh;padding:1vh 1vh .6vh;text-align:center;text-decoration:none;box-shadow:0 1vh 4vh rgba(0,0,0,.6)}
+.yt .qr svg{display:block;width:100%;height:auto}
+.yt .qr span{display:block;color:#111;font-size:1.7vh;font-weight:700;margin-top:.3vh;white-space:nowrap}
+#bar{position:fixed;left:0;bottom:0;height:.8vh;background:var(--acc);transition:width .2s}
+#pg{position:fixed;right:2vw;bottom:2vh;color:var(--sub);font-size:2.2vh;font-variant-numeric:tabular-nums}
+#ft{position:fixed;left:2vw;bottom:2vh;color:var(--sub);font-size:2.2vh}
+.timer,#timer{font-size:22vh;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:var(--acc2)}
+.timer.end,#timer.end{color:#D92D20}
+button{font:inherit;font-size:2.8vh;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+  border-radius:1.2vh;padding:1vh 2.4vh;cursor:pointer;margin-right:1vw}
+button:hover{border-color:var(--acc)}
+.dense p,.dense li,.dense td{font-size:2.6vh;line-height:1.5}
+.dense th,.dense small,.dense .sub{font-size:2.1vh}
+.dense td,.dense th{padding:.6vh 1.6vh}
+.refs li{font-size:2.2vh;line-height:1.35;margin-bottom:.9vh}
+.refs small{font-size:1.8vh}
+.refs p.acc{font-size:2.4vh;margin:1vh 0 .8vh}
+section.hero h1{font-family:"Dela Gothic One","Hiragino Kaku Gothic ProN",sans-serif;font-weight:400;font-size:8.4vh;line-height:1.18;letter-spacing:.02em}
+.yt{color:#fff}
+@page{size:1280px 720px;margin:0}
+@media print{
+  html,body{height:auto;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section,section.on{display:flex!important;position:relative;inset:auto;width:1280px;height:720px;break-after:page;overflow:hidden;background:var(--bg)}
+  #bar,#pg,#ft,button{display:none!important}
+}
+</style>
+<style>pre{background:var(--tint);border-radius:1.2vh;padding:1.6vh 2vh;font-size:2.3vh;line-height:1.45;margin:1vh 0 1.6vh;white-space:pre-wrap;color:var(--ink)}
+.steps li{margin-bottom:1.4vh}
+.flow{display:flex;align-items:center;gap:2vw;margin:3vh 0}
+.flow .box{flex:1;text-align:center}
+.flow .ar{font-size:6vh;color:var(--acc)}</style>
+
+<body>
+
+<section class="hero">
+  <span class="tag">DHGSVR26 第3回 2026年12月11日（金）8限 21:00〜22:30</span>
+  <h1>Webポートフォリオ制作<br>自分の住所をネットに持つ</h1>
+  <p>テクノロジー特論D（人工現実）<br>白井暁彦 Akihiko SHIRAI, Ph.D</p>
+  <p class="sub">今日は GitHub とコーディングAIで、自己紹介のサイトを作って公開する。<br>この授業は録画している。遠隔（Zoom）で行う。</p>
+</section>
+
+<section>
+  <h2>今日のゴール：授業の終わりに、自分の URL が開く</h2>
+  <ol class="steps">
+    <li><b>公開する</b>：GitHub だけで、1枚のページをネットに出す（演習1、15分）</li>
+    <li><b>AI に頼む</b>：コーディングAIに作り直してもらい、画像とリンクを入れる（演習2、20分）</li>
+    <li><b>見せ合う</b>：Slack に URL を貼り、ほかの人のページを開く</li>
+  </ol>
+  <p class="sub">用意するもの：前回作った GitHub アカウント、課題2の自己紹介画像。まだの人は今すぐ <a href="https://github.com/signup" target="_blank" rel="noopener">github.com/signup</a></p>
+</section>
+
+<section class="dense">
+  <h2>日程（全8回）</h2>
+  <table>
+    <tr><th>回</th><th>日付</th><th>テーマ</th></tr>
+    <tr><td class="n">1</td><td class="n">11/27</td><td>人工現実概論</td></tr>
+    <tr><td class="n">2</td><td class="n">12/4</td><td>生成AIの技術と表現</td></tr>
+    <tr class="now"><td class="n">3</td><td class="n">12/11</td><td>Webポートフォリオ制作（今日）</td></tr>
+    <tr><td class="n">4</td><td class="n">12/18</td><td>コーディングエージェント入門</td></tr>
+    <tr><td class="n">5</td><td class="n">12/25</td><td>インタラクティブUX設計</td></tr>
+    <tr><td class="n">—</td><td class="n">1/1</td><td>休み（年末年始は大きめの課題）</td></tr>
+    <tr><td class="n">6</td><td class="n">1/8</td><td>アバターキャラクター設計</td></tr>
+    <tr><td class="n">7</td><td class="n">1/15</td><td>VTuberを発信する</td></tr>
+    <tr><td class="n">8</td><td class="n">1/22</td><td>超（meta）メタバース（最終回）</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>前回のふりかえり：第2回で話したこと</h2>
+  <table class="dense">
+    <tr><td class="n"><b>世界の作品</b></td><td>生成AIの作品は世界で同時に進んでいる。SL の VR 動態復元、X で生き続けるゲームの少女、『手書き』</td></tr>
+    <tr><td class="n"><b>水槽の中の脳</b></td><td>重力、皮膚感覚、反射は脳の中だけでは起きていない。有名な説にも反例を出せることが大事である</td></tr>
+    <tr><td class="n"><b>制限と表現</b></td><td>VR で動かせる関節は約50。制限があるから新しい表現が生まれる</td></tr>
+    <tr><td class="n"><b>人生100年</b></td><td>退職してもまだ30〜40年ある。好きなことを追い、作る人として生きる準備をいま始める</td></tr>
+    <tr><td class="n"><b>見せて広げる</b></td><td>作品は見せて広げてはじめて人に届く。課題は受講生どうしで見せ合うためにある</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>課題2の紹介</h2>
+  <p class="big">紹介の画面は別に開く</p>
+  <p class="sub">受講生の名前とスライドを含むので、授業の資料には入れていない。<br>公開を選んだ人から紹介する。非公開の人は内容を文字だけで紹介する。</p>
+</section>
+
+<section>
+  <h2>問い：ポートフォリオを置いておくだけで、毎月いくら払っていますか</h2>
+  <div class="box"><p>「1年前に Adobe Creative Cloud でポートフォリオを作った。それを残すためだけに、2年目から<b>月4,000円くらい</b>払い続けている。移したい」</p><p class="sub">第2回の質疑での受講生の声</p></div>
+  <p class="big" style="margin-top:4vh">ポートフォリオは、<b>無料で運用できる</b>ようにしよう。<br>そのために GitHub Pages がある。</p>
+</section>
+
+<section>
+  <h2>なぜ自分のサイトを持つのか</h2>
+  <ul>
+    <li><b>自分の住所</b>になる。<code>https://ユーザー名.github.io/</code> は名刺に刷れる</li>
+    <li><b>続く</b>。サービスの値上げや終了に振り回されない。中身はただのファイルで、手元にもある</li>
+    <li><b>AI にも読まれる</b>。検索やAIエージェントが、あなたを紹介するときの出典になる</li>
+    <li><b>この先の課題の家</b>になる。第6〜7回のアバターや AITuber を、ここに住まわせられる</li>
+  </ul>
+  <p class="sub">前回の受講生の例：自分のサイトの受付係を、AI で話すキャラクターにしている</p>
+</section>
+
+<section>
+  <h2>VibeCoding：作りたいものを言葉で伝え、AI が書く</h2>
+  <div class="cols">
+    <div><ul>
+      <li>コードを1行ずつ書かなくても、<b>何を作りたいか</b>を伝えればサイトができる時代である</li>
+      <li>ただし、<b>何が起きているか</b>を一度は手で触っておく。直すとき、頼むときに効く</li>
+      <li>だから今日は、手で1枚書く → AI に任せる → 自分で直す、の順に進む</li>
+    </ul></div>
+    <div class="box"><p class="c2"><b class="c2">大学院生は Claude が使える</b></p><p><small>大学から全院生に配られている（第2回で事務局が確認）。使える額は最初は少ないが、申請すれば増やしてもらえる（前回の受講生の体験）。</small></p></div>
+  </div>
+</section>
+
+<section>
+  <h2>GitHub Pages のしくみ</h2>
+  <div class="flow">
+    <div class="box"><p><b>リポジトリ</b></p><p><small>ファイルの置き場<br><code>ユーザー名.github.io</code></small></p></div>
+    <div class="ar">→</div>
+    <div class="box"><p><b>GitHub Pages</b></p><p><small>置いた HTML を<br>そのまま Web に出す（無料）</small></p></div>
+    <div class="ar">→</div>
+    <div class="box"><p><b>あなたのサイト</b></p><p><small><code>https://ユーザー名.github.io/</code></small></p></div>
+  </div>
+  <p><b>世界中に公開される。</b>住所、電話番号、学籍番号、見せたくない写真は置かない。リポジトリの中身も公開になる。</p>
+</section>
+
+<section>
+  <h2>演習1 ①：リポジトリを作る</h2>
+  <ol class="steps">
+    <li><a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a> を開く（右上の ＋ → New repository）</li>
+    <li>Repository name に <b><code>ユーザー名.github.io</code></b> と書く。ユーザー名は自分のものと<b>1文字も違えない</b>（小文字で）</li>
+    <li><b>Public</b> を選ぶ</li>
+    <li>Add a README file をオンにする</li>
+    <li>Create repository を押す</li>
+  </ol>
+  <p class="sub">例：ユーザー名が taro-dh なら、リポジトリ名は taro-dh.github.io、サイトは https://taro-dh.github.io/</p>
+</section>
+
+<section>
+  <h2>演習1 ②：index.html を1枚書く</h2>
+  <div class="cols">
+    <div><ol class="steps">
+      <li>リポジトリの画面で <b>Add file → Create new file</b></li>
+      <li>ファイル名に <code>index.html</code></li>
+      <li>右の5行を書き写し、名前と一言を自分のものにする</li>
+      <li><b>Commit changes</b> を2回押す</li>
+    </ol></div>
+    <div><pre>&lt;!doctype html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;わたしのページ&lt;/title&gt;
+&lt;h1&gt;はじめまして&lt;/h1&gt;
+&lt;p&gt;呼んでほしい名前です。○○をしています。&lt;/p&gt;</pre></div>
+  </div>
+</section>
+
+<section>
+  <h2>演習1 ③：開いて確かめる</h2>
+  <ol class="steps">
+    <li>1〜2分待つ。リポジトリの <b>Actions</b> タブで緑のチェックが付けば公開済み</li>
+    <li>ブラウザで <code>https://ユーザー名.github.io/</code> を開く</li>
+    <li>開いたら、URL を Slack の授業チャンネルに貼る</li>
+  </ol>
+  <div class="box"><p class="c2"><b class="c2">404 が出たら</b></p><p><small>（1）もう1分待つ。（2）リポジトリ名がユーザー名と1文字でも違わないか見る。（3）Settings → Pages で、Source が「Deploy from a branch」、ブランチが main、フォルダが / (root) になっているか見る。</small></p></div>
+</section>
+
+<section>
+  <h2>演習1：GitHub だけで公開する（15分）</h2>
+  <div class="cols"><div><ol class="steps"><li>リポジトリ <code>ユーザー名.github.io</code> を作る</li><li><code>index.html</code> を書いて Commit</li><li>URL を開いて Slack に貼る</li></ol><p class="sub">早く終わった人は、詰まっている人の画面を一緒に見てほしい。</p></div>
+  <div style="text-align:center"><div class="timer" data-sec="900"></div><p><button class="tStart">スタート（S）</button><button class="tReset">戻す（R）</button></p></div></div>
+</section>
+
+<section>
+  <h2>演習2：AI に頼んで作り直す。道は3つ</h2>
+  <table class="dense">
+    <tr><th>道</th><th>こんな人に</th><th>やり方</th></tr>
+    <tr><td><b>A Claude Code</b></td><td>大学の Claude を使える人</td><td>リポジトリを手元に持ってきて、Claude Code に頼む。変更を確かめて Commit と Push</td></tr>
+    <tr><td><b>B Codespaces</b></td><td>何も入れたくない人</td><td>リポジトリの Code → Codespaces → Create codespace on main。ブラウザの VS Code で編集し、AI に頼む</td></tr>
+    <tr><td><b>C 書かせて貼る</b></td><td>まず試したい人</td><td>ChatGPT や Gemini、Claude に HTML を書かせ、GitHub の画面で index.html を開いて鉛筆のマークから貼り替える</td></tr>
+  </table>
+  <p class="sub">どの道でも、最後は GitHub に Commit されたものが公開される。</p>
+</section>
+
+<section>
+  <h2>頼み方の型</h2>
+  <pre>これは GitHub Pages で公開する、私の自己紹介ポートフォリオです。
+index.html を、スマホでも崩れないモダンなデザインで作り直してください。
+入れるもの：呼んでほしい名前、自己紹介の画像（me.png）、
+いまやっていること3つ、作品へのリンク、SNS へのリンク。
+住所、電話番号、学籍番号は入れないでください。日本語で書いてください。
+材料：（課題1の自己紹介スライドの文章をここに貼る）</pre>
+  <p class="sub">材料を渡すほど、自分らしいサイトになる。何も渡さないと、誰のものでもないサイトができる。できたら「もっと〜にして」と何度でも頼み直してよい。</p>
+</section>
+
+<section>
+  <h2>Claude Code で進めるとき</h2>
+  <ol class="steps">
+    <li>GitHub Desktop か <code>git clone</code> で、リポジトリを手元に持ってくる</li>
+    <li>そのフォルダで Claude Code を開き、<code>/init</code> で <code>CLAUDE.md</code>（AI 向けの説明書）を作らせる。「日本語で答える」「GitHub Pages で公開するサイト」と書き足す</li>
+    <li>前の枚の型で頼む。作られたファイルと変更を<b>自分の目で見る</b></li>
+    <li>Commit して Push する（Claude Code に頼んでもよい）。1〜2分で公開に反映される</li>
+  </ol>
+  <p class="sub">使える額が足りなくなったら、大学に増額を申請する。</p>
+</section>
+
+<section>
+  <h2>画像とリンクの入れ方（手でもできる）</h2>
+  <div class="cols">
+    <div><ol class="steps">
+      <li>画像は、リポジトリの画面で <b>Add file → Upload files</b> から上げる（例：<code>me.png</code>）</li>
+      <li>HTML に右の1行ずつを足す</li>
+      <li>課題3の条件：<b>画像とリンクを最低1つずつ</b></li>
+    </ol></div>
+    <div><pre>&lt;img src=&quot;me.png&quot; alt=&quot;自己紹介の画像&quot; width=&quot;320&quot;&gt;</pre><pre>&lt;a href=&quot;https://github.com/ユーザー名&quot;&gt;GitHub&lt;/a&gt;</pre><p class="sub">ファイル名は英数字にする。大文字と小文字も区別される。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>演習2：AI に頼んで作り直す（20分）</h2>
+  <div class="cols"><div><ol class="steps"><li>A・B・C のどれかの道を選ぶ</li><li>頼み方の型で頼む（材料を貼る）</li><li>画像とリンクを1つずつ入れる</li><li>Commit して、URL をもう一度開く</li></ol><p class="sub">終わったら Slack の URL に「AI に何と頼んだか」を1行添える。</p></div>
+  <div style="text-align:center"><div class="timer" data-sec="1200"></div><p><button class="tStart">スタート（S）</button><button class="tReset">戻す（R）</button></p></div></div>
+</section>
+
+<section>
+  <h2>見せ合う</h2>
+  <p class="big">Slack に貼られた URL を一緒に開く</p>
+  <ul>
+    <li>2〜3人に、画面を見せながら1分で話してもらう：何を載せたか、AI に何と頼んだか、どこで詰まったか</li>
+    <li>ほかの人のページを見たら、エモートで応える。真似したいところを1つ見つける</li>
+  </ul>
+</section>
+
+<section>
+  <h2>課題3（締切 12/16（水）23:59）</h2>
+  <ol>
+    <li>自己紹介 Web ポートフォリオを公開し、URL を書く。<b>画像とリンクを最低1つずつ</b>入れる。画像は課題2の自己紹介画像でよい</li>
+    <li>作業したリポジトリの URL を書く</li>
+    <li>どう作ったかを書く：手で書いたか、AI に頼んだか、使ったツール、頼んだ文を1つ</li>
+  </ol>
+  <p>提出は <a href="https://j.aicu.ai/DHGSVR" target="_blank" rel="noopener">https://j.aicu.ai/DHGSVR</a>（講義回「#3」）。公開範囲は「Slides/名前公開します」を選んでほしい。</p>
+</section>
+
+<section>
+  <h2>詰まったら</h2>
+  <ul>
+    <li>Slack の授業チャンネルで、<b>スレッド</b>で聞く。みんな同じところで詰まるので、DM にしない</li>
+    <li>エラーの画面か、開いた URL を貼る。「動きません」だけでは誰も助けられない</li>
+    <li>AI にも聞く：「GitHub Pages で 404 になる。リポジトリ名は○○」と状況を書く</li>
+    <li>まず自分でやってみることも大事である。How を全部教えないのが、この授業のやり方である</li>
+  </ul>
+</section>
+
+<section>
+  <h2>次回予告：第4回 12/18（金）コーディングエージェント入門</h2>
+  <p class="big">「うちの子」を、AI エージェントに 3D の VTuber アバターにしてもらう</p>
+  <ul>
+    <li>題材は <a href="https://github.com/nanocle/Charakuru/blob/main/README.ja.md" target="_blank" rel="noopener">きゃらくる（Charakuru）</a>：キャラクターの全身画像1枚から、VRM 1.0 のアバターを作るキット</li>
+    <li>Claude Code か Codex が、Tripo（3D 生成）と Blender を動かす。人は各工程の結果を見て、次を頼む</li>
+    <li>90分で全員が完成までは行かない。次回は「動かし始める」まで、続きは第6回の VTuber 課題につなげる</li>
+  </ul>
+  <p class="sub">参考：<a href="https://note.com/aicu/n/n23a2fa50765e" target="_blank" rel="noopener">「うちの子を、3Dにしよう！」Tripo Japan Meetup 2026 参加レポ（AICU）</a></p>
+</section>
+
+<section>
+  <h2>宿題：VTuber 課題の準備（12/18 の授業まで）</h2>
+  <ol>
+    <li><b>うちの子の全身画像を1枚</b>用意する。自分で描いたか、課題2のように自分で生成した、使う権利のある画像にする。頭から足まで入った正面の絵がよい。頭身の低いデフォルメのほうが 3D になりやすい</li>
+    <li><b>Tripo Studio のアカウント</b>を作る（まずは無料プランでよい）</li>
+    <li><b>Claude Code か Codex</b> を、自分の PC で動くようにしておく（大学の Claude の残りの額を確かめ、足りなければ申請する）</li>
+    <li>きゃらくるの <a href="https://github.com/nanocle/Charakuru/blob/main/README.ja.md" target="_blank" rel="noopener">README（日本語）</a>を読んでおく。ダウンロードは Releases の zip から。OneDrive や iCloud で同期されるフォルダには置かない</li>
+  </ol>
+  <p class="sub">画像とアカウントの準備ができたら、Slack のスレッドに「準備できた」と書く。詰まったところも書く。</p>
+</section>
+
+<section>
+  <h2>行ってみよう：Tripo 東京オフィス開設記念ミートアップ</h2>
+  <p class="big">12/17（木）18:00〜　WeWork Iceberg（渋谷区神宮前）</p>
+  <ul>
+    <li>3D 生成 AI「Tripo」の東京オフィスの開所を記念した交流会。きゃらくるや Tripo を作っている人に会える</li>
+    <li>申込は各自で <a href="https://j.aicu.ai/Tripo1217" target="_blank" rel="noopener">j.aicu.ai/Tripo1217</a>（主催者の承認制）</li>
+    <li>行きたい人は、Slack の授業チャンネルのスレッドに手を挙げてほしい</li>
+  </ul>
+  <p class="sub">次回の授業の前日である。作品の話を、作り手に直接聞くチャンスにしてほしい。</p>
+</section>
+
+<section class="refs">
+  <h2>資料</h2>
+  <ul>
+    <li><a href="https://docs.github.com/ja/pages/getting-started-with-github-pages/creating-a-github-pages-site" target="_blank" rel="noopener">GitHub Pages サイトを作成する（GitHub Docs、日本語）</a></li>
+    <li><a href="https://pages.github.com/" target="_blank" rel="noopener">pages.github.com</a>（英語、1画面ずつの手順）</li>
+    <li><a href="https://kaitas.github.io/" target="_blank" rel="noopener">kaitas.github.io</a>（先生のサイトも GitHub Pages で動いている）</li>
+    <li><a href="https://kaitas.github.io/DHGSVR/" target="_blank" rel="noopener">授業のサイト kaitas.github.io/DHGSVR</a></li>
+    <li><a href="https://j.aicu.ai/DHGSVR" target="_blank" rel="noopener">課題の提出 j.aicu.ai/DHGSVR</a></li>
+  </ul>
+</section>
+
+<div id="bar"></div><div id="pg"></div><div id="ft">DHGSVR 先端テクノロジー特論D「人工現実」｜第3回｜提出 https://j.aicu.ai/DHGSVR</div>
+<script>
+const S=[...document.querySelectorAll('section')];let i=0;
+const timers=[...document.querySelectorAll('.timer')].map(el=>({el,sec:+el.dataset.sec,left:+el.dataset.sec,tm:null}));
+function fmt(s){return s>=60?Math.floor(s/60)+':'+String(s%60).padStart(2,'0'):String(s)}
+function draw(t){t.el.textContent=fmt(Math.max(0,t.left));t.el.classList.toggle('end',t.left<=0)}
+function reset(t){clearInterval(t.tm);t.tm=null;t.left=t.sec;draw(t)}
+function start(t){reset(t);t.tm=setInterval(()=>{t.left--;draw(t);if(t.left<=0){clearInterval(t.tm);t.tm=null}},1000)}
+function here(){return timers.find(t=>S[i].contains(t.el))}
+timers.forEach(t=>{const s=t.el.closest('section');
+  s.querySelector('.tStart').onclick=e=>{e.stopPropagation();start(t)};
+  s.querySelector('.tReset').onclick=e=>{e.stopPropagation();reset(t)};draw(t)});
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('pg').textContent=(i+1)+' / '+S.length;
+  document.getElementById('bar').style.width=((i+1)/S.length*100)+'%';
+  try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(i+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(S.length-1);
+  else if((e.key==='s'||e.key==='S')&&here())start(here());else if((e.key==='r'||e.key==='R')&&here())reset(here());
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',e=>{if(e.target.closest('a,button'))return;show(i+(e.clientX<innerWidth*0.25?-1:1))});
+show((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
