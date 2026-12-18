@@ -1,6 +1,186 @@
 <!doctype html>
 <html lang="ja">
+<head>
 <meta charset="utf-8">
-<title>わたしのページ</title>
-<h1>はじめまして</h1>
-<p>bagyo呼んでほしい名前です。Mixture of をしています。</p>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bagyo（馬魚）｜自己紹介 Web ポートフォリオ</title>
+<meta name="description" content="bagyo（馬魚）の自己紹介 Web ポートフォリオ。小さな装置の制作、反応の観察、情報の伝え方。">
+<style>
+  :root{
+    --paper:#fbf9f4; --ink:#1a1a1a; --muted:#6b6757; --line:#d8d2c4; --acc:#b4401d;
+    --mincho:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+    --gothic:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--gothic); font-size:16px; line-height:1.9;
+    word-break:auto-phrase; text-wrap:pretty;
+  }
+  .wrap{max-width:42rem; margin:0 auto; padding:clamp(2rem,6vw,4rem) clamp(1.25rem,5vw,2.5rem) 3rem}
+  /* ---------- hero ---------- */
+  .kicker{
+    font-size:.72rem; letter-spacing:.35em; color:var(--muted);
+    text-transform:uppercase; margin:0 0 1.6rem;
+  }
+  h1{
+    font-family:var(--mincho); font-weight:600; margin:0 0 .8rem;
+    font-size:clamp(1.9rem,6vw,2.7rem); letter-spacing:.08em; line-height:1.35;
+  }
+  .hitokoto{margin:0 0 1.4rem; color:var(--ink); font-size:1.02rem}
+  .tag{
+    display:inline-block; border:1px solid var(--ink); background:var(--paper);
+    font-family:"Courier New",monospace; font-size:.78rem; letter-spacing:.15em;
+    padding:.15rem .6rem; margin-right:.5rem;
+  }
+  .rule{border:0; border-top:1px solid var(--line); margin:2.6rem 0}
+  /* ---------- image ---------- */
+  figure{margin:0 0 .6rem; text-align:center}
+  figure img{width:min(100%,384px); height:auto; display:block; margin:0 auto; image-rendering:pixelated}
+  figcaption{font-size:.78rem; color:var(--muted); letter-spacing:.12em; margin-top:.8rem}
+  /* ---------- sections ---------- */
+  h2{
+    font-family:var(--mincho); font-weight:600; font-size:1.25rem; letter-spacing:.1em;
+    margin:0 0 1.4rem; display:flex; align-items:baseline; gap:.7rem;
+  }
+  h2 .no{color:var(--acc); font-family:"Courier New",monospace; font-size:.95rem; letter-spacing:.05em}
+  .keys{margin:0 0 1.8rem; padding:0; list-style:none; display:flex; flex-wrap:wrap; gap:.5rem}
+  .keys li{
+    border:1px solid var(--line); background:#fff;
+    font-size:.82rem; color:var(--muted); padding:.2rem .8rem; letter-spacing:.08em;
+  }
+  .entry{display:grid; grid-template-columns:3.2rem 1fr; gap:.4rem 1rem; margin:0 0 1.7rem}
+  .entry .num{
+    font-family:var(--mincho); color:var(--acc); font-size:1.05rem; line-height:2.2;
+  }
+  .entry h3{margin:0; font-size:.98rem; font-weight:700; letter-spacing:.04em; line-height:2.2}
+  .entry p{margin:.2rem 0 0; color:#33302a; font-size:.95rem}
+  /* ---------- three things ---------- */
+  ol.three{margin:0; padding:0; list-style:none; counter-reset:t}
+  ol.three li{
+    counter-increment:t; position:relative; padding:0 0 1.3rem 3.2rem;
+  }
+  ol.three li::before{
+    content:counter(t,decimal-leading-zero);
+    position:absolute; left:0; top:0;
+    font-family:"Courier New",monospace; color:var(--acc); font-size:.95rem; line-height:2.1;
+  }
+  ol.three b{display:block; font-size:.98rem; letter-spacing:.03em}
+  ol.three span{color:var(--muted); font-size:.88rem}
+  /* ---------- links ---------- */
+  ul.links{margin:0; padding:0; list-style:none}
+  ul.links li{margin:0 0 1.1rem; padding-left:1.4rem; position:relative}
+  ul.links li::before{content:"→"; position:absolute; left:0; color:var(--acc)}
+  ul.links a{color:var(--ink); text-decoration:underline; text-underline-offset:.28em; text-decoration-color:var(--line)}
+  ul.links a:hover{color:var(--acc); text-decoration-color:var(--acc)}
+  ul.links .desc{display:block; color:var(--muted); font-size:.85rem}
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line); margin-top:3rem; padding-top:1.6rem}
+  .sign{font-family:var(--mincho); font-size:1.15rem; letter-spacing:.15em; margin:0 0 .4rem}
+  .meta{font-size:.8rem; color:var(--muted); margin:0 0 .2rem; letter-spacing:.05em}
+  .process{font-size:.75rem; color:#9a9484; margin:0; letter-spacing:.03em}
+  @media (max-width:480px){
+    body{font-size:15px; line-height:1.85}
+    .entry{grid-template-columns:2.4rem 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="kicker">Self-Introduction Web Portfolio</p>
+    <h1>はじめまして</h1>
+    <p class="hitokoto">bagyo呼んでほしい名前です。Mixture of をしています。</p>
+    <span class="tag">B-04</span><span class="tag">SPECIMEN</span>
+  </header>
+
+  <hr class="rule">
+
+  <figure>
+    <img src="me.png" alt="bagyo（馬魚）の自己紹介画像 — 黒袍の苦行档案員、こめかみのテープリールから海马尾の螺旋をたどる紙帯、胸に B-04 の標本タグ">
+    <figcaption>bagyo — specimen plate · B-04</figcaption>
+  </figure>
+
+  <hr class="rule">
+
+  <section aria-labelledby="selfintro">
+    <h2 id="selfintro"><span class="no">01</span>自己紹介</h2>
+    <ul class="keys">
+      <li>小さな装置の制作</li>
+      <li>反応の観察</li>
+      <li>情報の伝え方</li>
+    </ul>
+    <div class="entry">
+      <div class="num">01</div>
+      <div>
+        <h3>これまで — 装置を通じた人の反応を観察してきた</h3>
+        <p>学部では、センサーと映像を組み合わせた小さな装置を作っていました。人が触れたり動いたりしたとき、どんな反応が起きるかを観察してきました。</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="num">02</div>
+      <div>
+        <h3>いま — 伝え方を変えたときの「理解の変わり方」を調べる</h3>
+        <p>現在は、同じ内容でも説明の順序や見せ方を変えると、人の理解や判断がどう変わるかに注目しています。複雑な条件を整理して伝え直す方法を考えています。</p>
+      </div>
+    </div>
+    <div class="entry">
+      <div class="num">03</div>
+      <div>
+        <h3>この授業で — 受け取り方の違いを、体験の設計に活かしたい</h3>
+        <p>特に情報提示に関心があります。同じ体験や空間でも、人によってどこに着目するかは異なります。皆さんの視点や考え方をぜひ聞かせてください。</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <section aria-labelledby="now">
+    <h2 id="now"><span class="no">02</span>いまやっていること</h2>
+    <ol class="three">
+      <li>
+        <b>VTuberキャラクター「bagyo（馬魚）」の設計と制作</b>
+        <span>人工現実の課題 — キャラクター設計シート、動画、年賀状</span>
+      </li>
+      <li>
+        <b>伝え方を変えたときの理解の変わり方の研究</b>
+        <span>修士研究 — 複雑な条件を整理して伝え直す方法</span>
+      </li>
+      <li>
+        <b>自分の住所をネットに持つ — このポートフォリオの構築と運用</b>
+        <span>GitHub Pages で公開・更新し続ける</span>
+      </li>
+    </ol>
+  </section>
+
+  <hr class="rule">
+
+  <section aria-labelledby="links">
+    <h2 id="links"><span class="no">03</span>リンク</h2>
+    <ul class="links">
+      <li>
+        <a href="https://github.com/bagyoMoE">GitHub — bagyoMoE</a>
+        <span class="desc">コードと作品の住所</span>
+      </li>
+      <li>
+        <a href="https://github.com/bagyoMoE/bagyoMoE.github.io">このページのリポジトリ — bagyoMoE.github.io</a>
+        <span class="desc">GitHub Pages のソース</span>
+      </li>
+      <li>
+        <a href="https://kida-mnesia.com/">Radiohead — KID A MNESIA / Motion Picture House</a>
+        <span class="desc">気になっている作品 — 建築と映画の世界を融合した大規模音映像インスタレーション（ブルックリン／メキシコシティ／サンフランシスコ巡回 2026–27）</span>
+      </li>
+    </ul>
+  </section>
+
+  <footer>
+    <p class="sign">馬魚（bagyo）</p>
+    <p class="meta">デジタルハリウッド大学大学院 デジタルコンテンツ研究科 M1 · 2026</p>
+    <p class="process">このページ：演習1 手書き → 演習2 AIに頼んで作り直し · GitHub Pages で公開</p>
+  </footer>
+
+</div>
+</body>
+</html>
